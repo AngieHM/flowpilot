@@ -1,0 +1,100 @@
+<div class="space-y-8">
+
+  @if (isLoading()) {
+    <div class="rounded-2xl border border-slate-200 bg-white p-8 text-center">
+      Loading project...
+    </div>
+  } @else if (errorMessage()) {
+    <div class="rounded-2xl border border-red-200 bg-red-50 p-6">
+      <p class="text-red-700">{{ errorMessage() }}</p>
+      <a routerLink="/projects" class="mt-4 inline-block text-sm font-semibold text-violet-600">
+        ← Back to projects
+      </a>
+    </div>
+  } @else if (project(); as currentProject) {
+
+    <div>
+      <a routerLink="/projects" class="text-sm font-medium text-violet-600 hover:text-violet-800">
+        ← Back to projects
+      </a>
+
+      <div class="mt-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+        <div>
+          <h1 class="text-3xl font-bold text-slate-900">
+            {{ currentProject.name }}
+          </h1>
+          <p class="mt-2 text-slate-500">
+            {{ currentProject.description || 'No description provided.' }}
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <label for="project-status" class="text-sm font-medium text-slate-600">
+            Project status
+          </label>
+
+          <select
+            id="project-status"
+            [value]="project()?.status"
+            (change)="changeStatus($any($event.target).value)"
+            [disabled]="isUpdatingStatus()"
+            class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 outline-none focus:border-violet-500"
+          >
+            <option value="Planning">Planning</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 mb-2">
+      <h2 class="text-lg font-semibold text-slate-900">Project overview</h2>
+      <p class="mt-2 text-sm text-slate-500">
+        Your project workspace is ready. Task management and progress tracking will appear here.
+      </p>
+    </div>
+
+  }
+</div>
+
+<div class="grid grid-cols-1 gap-5 sm:grid-cols-3 mb-3">
+
+  <div class="rounded-xl border border-slate-200 bg-white p-5">
+    <p class="text-sm text-slate-500">Total tasks</p>
+    <p class="mt-2 text-3xl font-bold text-slate-900">
+      {{ project()?.totalTasks }}
+    </p>
+  </div>
+
+  <div class="rounded-xl border border-slate-200 bg-white p-5">
+    <p class="text-sm text-slate-500">Completed tasks</p>
+    <p class="mt-2 text-3xl font-bold text-emerald-600">
+      {{ project()?.tasksCompleted }}
+    </p>
+  </div>
+
+  <div class="rounded-xl border border-slate-200 bg-white p-5">
+    <p class="text-sm text-slate-500">Remaining tasks</p>
+    <p class="mt-2 text-3xl font-bold text-violet-600">
+      {{ (project()?.totalTasks ?? 0) - (project()?.tasksCompleted ?? 0) }}
+    </p>
+  </div>
+
+</div>
+
+<div class="rounded-xl border border-slate-200 bg-white p-6 mt-2">
+  <div class="mb-3 flex items-center justify-between">
+    <h3 class="font-semibold text-slate-800">Project completion</h3>
+    <span class="font-bold text-violet-600">
+      {{ project()?.progress }}%
+    </span>
+  </div>
+
+  <div class="h-3 overflow-hidden rounded-full bg-slate-100">
+    <div
+      class="h-full rounded-full bg-violet-600 transition-all duration-500"
+      [style.width.%]="project()?.progress ?? 0"
+    ></div>
+  </div>
+</div>

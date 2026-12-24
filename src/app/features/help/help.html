@@ -1,0 +1,108 @@
+<div class="space-y-8">
+
+  <div>
+    <h1 class="text-2xl font-bold text-slate-900">Help & Support</h1>
+    <p class="mt-1 text-sm text-slate-500">
+      Find answers and learn how to use FlowPilot.
+    </p>
+  </div>
+
+  <!-- Welcome Card -->
+  <div class="rounded-2xl bg-violet-600 p-8 text-white">
+    <h2 class="text-2xl font-bold">How can we help you?</h2>
+    <p class="mt-2 text-sm text-violet-100">
+      Explore the frequently asked questions below to get started.
+    </p>
+  </div>
+
+  <!-- Quick Guides -->
+  <section>
+    <h2 class="mb-4 text-lg font-semibold text-slate-900">
+      Quick Guides
+    </h2>
+
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+      <a routerLink="/projects"
+        class="rounded-xl border border-slate-200 bg-white p-5 transition hover:border-violet-300 hover:shadow-sm">
+        <h3 class="font-semibold text-slate-800">Projects</h3>
+        <p class="mt-2 text-sm text-slate-500">
+          Create and organize your projects.
+        </p>
+      </a>
+
+      <a routerLink="/tasks"
+        class="rounded-xl border border-slate-200 bg-white p-5 transition hover:border-violet-300 hover:shadow-sm">
+        <h3 class="font-semibold text-slate-800">Tasks</h3>
+        <p class="mt-2 text-sm text-slate-500">
+          Create tasks and manage priorities.
+        </p>
+      </a>
+
+      <a routerLink="/teams"
+        class="rounded-xl border border-slate-200 bg-white p-5 transition hover:border-violet-300 hover:shadow-sm">
+        <h3 class="font-semibold text-slate-800">Teams</h3>
+        <p class="mt-2 text-sm text-slate-500">
+          View your workspace members.
+        </p>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <h2 class="mb-4 text-lg font-semibold text-slate-900">
+      Frequently Asked Questions
+    </h2>
+
+    <div class="space-y-3">
+      @for (faq of faqs; track $index) {
+        <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+
+          <button
+            type="button"
+            (click)="toggleFaq($index)"
+            class="flex w-full items-center justify-between gap-4 p-5 text-left hover:bg-slate-50"
+          >
+            <span class="text-sm font-semibold text-slate-800">
+              {{ faq.question }}
+            </span>
+
+            <span class="text-lg text-violet-600">
+              {{ activeFaq() === $index ? '−' : '+' }}
+            </span>
+          </button>
+
+          @if (activeFaq() === $index) {
+            <div class="border-t border-slate-100 px-5 py-4">
+              <p class="text-sm leading-6 text-slate-600">
+                {{ faq.answer }}
+              </p>
+            </div>
+          }
+
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Support -->
+  <section class="rounded-xl border border-slate-200 bg-white p-6">
+    <h2 class="text-lg font-semibold text-slate-900">
+      Still need help?
+    </h2>
+
+    <p class="mt-2 text-sm text-slate-500">
+      Have a question or found a problem? Contact our support team.
+    </p>
+
+    <a
+      href="mailto:support@flowpilot.app"
+      class="mt-4 inline-flex rounded-lg bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-violet-700"
+    >
+      Contact Support
+    </a>
+  </section>
+
+</div>

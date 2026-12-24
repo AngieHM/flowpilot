@@ -1,0 +1,97 @@
+<aside class="sticky top-0 h-screen w-64 shrink-0 border-r border-slate-200 bg-white flex h-screen w-64 flex-col border-r border-slate-200 bg-white">
+
+  <!-- Logo -->
+  <div class="flex h-20 items-center gap-3 border-b border-slate-200 px-6">
+    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-600 text-xl font-bold text-white">
+      {{ profile.initials }}
+    </div>
+    <div>
+      <h1 class="text-lg font-bold text-slate-900">FlowPilot</h1>
+      <p class="text-xs text-slate-500">Workspace platform</p>
+    </div>
+  </div>
+
+  <!-- Workspace selector -->
+  <div class="border-b border-slate-200 p-4">
+    <button class="flex w-full items-center justify-between rounded-lg border border-slate-200 p-3 hover:bg-slate-50">
+      <div class="d-flex">
+        <p class="text-xs text-slate-400 text-left">WORKSPACE</p>
+        <p class="text-sm font-semibold text-slate-800">{{ profile.workspace()?.workspaces?.name || 'My Workspace' }}</p>
+      </div>
+      <lucide-icon [img]="ChevronDownIcon" class="h-4 w-4 text-slate-500"></lucide-icon>
+    </button>
+  </div>
+
+  <!-- Main navigation -->
+  <nav class="flex-1 space-y-1 p-4">
+
+    <p class="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+      Workspace
+    </p>
+
+    <a routerLink="/dashboard" routerLinkActive="bg-violet-50 text-violet-700"
+       class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-slate-600 transition hover:bg-slate-100">
+      <lucide-icon [img]="LayoutDashboardIcon" class="h-5 w-5"></lucide-icon>
+      Overview
+    </a>
+
+    <a routerLink="/projects" routerLinkActive="bg-violet-50 text-violet-700"
+       class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-slate-600 transition hover:bg-slate-100">
+      <lucide-icon [img]="FolderKanbanIcon" class="h-5 w-5"></lucide-icon>
+      Projects
+    </a>
+
+    <a routerLink="/tasks" routerLinkActive="bg-violet-50 text-violet-700"
+       class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-slate-600 transition hover:bg-slate-100">
+      <lucide-icon [img]="CheckSquareIcon" class="h-5 w-5"></lucide-icon>
+      Tasks
+    </a>
+
+    <div class="my-5 border-t border-slate-200"></div>
+
+    <p class="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+      General
+    </p>
+
+    <a routerLink="/teams" routerLinkActive="bg-violet-50 text-violet-700"
+      class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-slate-600 transition hover:bg-slate-100">
+      <lucide-icon [img]="UsersIcon" class="h-5 w-5"></lucide-icon>
+      Team
+    </a>
+
+    <a routerLink="/settings" routerLinkActive="bg-violet-50 text-violet-700"
+      class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-slate-600 transition hover:bg-slate-100">
+      <lucide-icon [img]="SettingsIcon" class="h-5 w-5"></lucide-icon>
+      Settings
+    </a>
+
+    <a routerLink="/help" routerLinkActive="bg-violet-50 text-violet-700"
+      class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-slate-600 transition hover:bg-slate-100">
+      <lucide-icon [img]="CircleHelpIcon" class="h-5 w-5"></lucide-icon>
+      Help & Support
+    </a>
+
+  </nav>
+
+  <!-- User profile -->
+  <div class="border-t border-slate-200 p-4">
+    <div class="flex items-center gap-3">
+      <div class="flex h-10 w-10 items-center justify-center rounded-full bg-violet-100 font-semibold text-violet-700">
+        {{ profile.initials }}
+      </div>
+      <div>
+        <p class="text-sm font-semibold text-slate-800 whitespace-nowrap">{{ profile.profile()?.full_name || 'User' }}</p>
+        <p class="text-xs text-slate-500">{{ profile.workspace()?.role || 'Member' }}</p>
+      </div>
+      <button
+        type="button"
+        (click)="logout()"
+        class="flex w-full items-center gap-3 px-5 py-4 text-sm font-medium text-slate-500 transition hover:bg-red-50 hover:text-red-600"
+      >
+        <lucide-icon [img]="LogOutIcon" [size]="18" />
+        <span>Log out</span>
+      </button>
+    </div>
+  </div>
+
+</aside>

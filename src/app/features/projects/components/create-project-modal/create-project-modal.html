@@ -1,0 +1,85 @@
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4">
+  <section
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="create-project-title"
+    class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl"
+  >
+    <div class="mb-6 flex items-center justify-between">
+      <h2
+        id="create-project-title"
+        class="text-xl font-semibold text-slate-900"
+      >
+        Create Project
+      </h2>
+
+      <button
+        type="button"
+        (click)="close()"
+        aria-label="Close dialog"
+        class="rounded-lg px-2 py-1 text-xl text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+      >
+        &times;
+      </button>
+    </div>
+
+    <form (ngSubmit)="submit()" class="space-y-5">
+      <div>
+        <label
+          for="projectName"
+          class="mb-2 block text-sm font-medium text-slate-700"
+        >
+          Project name
+        </label>
+
+        <input
+          id="projectName"
+          name="projectName"
+          type="text"
+          [(ngModel)]="projectName"
+          required
+          maxlength="60"
+          placeholder="e.g. Website Redesign"
+          class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+        />
+      </div>
+
+      <div>
+        <label
+          for="projectDescription"
+          class="mb-2 block text-sm font-medium text-slate-700"
+        >
+          Description
+        </label>
+
+        <textarea
+          id="projectDescription"
+          name="projectDescription"
+          [(ngModel)]="projectDescription"
+          rows="4"
+          maxlength="250"
+          placeholder="What is this project about?"
+          class="w-full resize-none rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+        ></textarea>
+      </div>
+
+      <div class="flex justify-end gap-3 pt-2">
+        <button
+          type="button"
+          (click)="close()"
+          class="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          [disabled]="!projectName.trim()"
+          class="rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          Create Project
+        </button>
+      </div>
+    </form>
+  </section>
+</div>

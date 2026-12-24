@@ -1,0 +1,100 @@
+<div class="space-y-8">
+
+  <div>
+    <h1 class="text-2xl font-bold text-slate-900">Settings</h1>
+    <p class="mt-1 text-sm text-slate-500">
+      Manage your profile, workspace, and account preferences.
+    </p>
+  </div>
+
+  @if (successMessage()) {
+    <div class="rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-700">
+      {{ successMessage() }}
+    </div>
+  }
+
+  @if (errorMessage()) {
+    <div class="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  <!-- Profile Settings -->
+  <section class="rounded-xl border border-slate-200 bg-white p-6">
+    <h2 class="text-lg font-semibold text-slate-900">Profile</h2>
+    <p class="mt-1 text-sm text-slate-500">
+      Update your personal information.
+    </p>
+
+    <div class="mt-6 max-w-lg">
+      <label for="fullName" class="mb-2 block text-sm font-medium text-slate-700">
+        Full name
+      </label>
+
+      <input
+        id="fullName"
+        type="text"
+        [(ngModel)]="fullName"
+        class="w-full rounded-lg border border-slate-200 px-4 py-3 text-sm outline-none focus:border-violet-500"
+        placeholder="Your full name"
+      />
+
+      <button
+        type="button"
+        (click)="saveProfile()"
+        [disabled]="isSavingProfile()"
+        class="mt-4 rounded-lg bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-violet-700 disabled:opacity-50"
+      >
+        {{ isSavingProfile() ? 'Saving...' : 'Save Profile' }}
+      </button>
+    </div>
+  </section>
+
+  <!-- Workspace Settings -->
+  <section class="rounded-xl border border-slate-200 bg-white p-6">
+    <h2 class="text-lg font-semibold text-slate-900">Workspace</h2>
+    <p class="mt-1 text-sm text-slate-500">
+      Manage your workspace information.
+    </p>
+
+    <div class="mt-6 max-w-lg">
+      <label for="workspaceName" class="mb-2 block text-sm font-medium text-slate-700">
+        Workspace name
+      </label>
+
+      <input
+        id="workspaceName"
+        type="text"
+        [(ngModel)]="workspaceName"
+        class="w-full rounded-lg border border-slate-200 px-4 py-3 text-sm outline-none focus:border-violet-500"
+        placeholder="Workspace name"
+      />
+
+      <button
+        type="button"
+        (click)="saveWorkspace()"
+        [disabled]="isSavingWorkspace()"
+        class="mt-4 rounded-lg bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-violet-700 disabled:opacity-50"
+      >
+        {{ isSavingWorkspace() ? 'Saving...' : 'Save Workspace' }}
+      </button>
+    </div>
+  </section>
+
+  <!-- Account Settings -->
+  <section class="rounded-xl border border-red-200 bg-white p-6">
+    <h2 class="text-lg font-semibold text-slate-900">Account</h2>
+    <p class="mt-1 text-sm text-slate-500">
+      Sign out of your FlowPilot account.
+    </p>
+
+    <button
+      type="button"
+      (click)="signOut()"
+      class="mt-5 rounded-lg border border-red-200 px-5 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-50"
+    >
+      Sign Out
+    </button>
+  </section>
+
+</div>
